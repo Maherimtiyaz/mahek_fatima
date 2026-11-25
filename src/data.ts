@@ -293,53 +293,62 @@ export const compass = {
 };
 
 // ───────────────────────── Library ─────────────────────────
-export interface Book { title: string; author?: string }
+export interface Book {
+  title: string;
+  author?: string;
+  /** ISBN-13 used to fetch the cover from Open Library. Books without one get a designed cover. */
+  isbn?: string;
+  /** Open Library cover id, used when the ISBN has no cover. */
+  coverId?: number;
+  /** Optional short personal note shown under the selected book. Add your own words here. */
+  note?: string;
+}
 
-export const reading = { title: "The Mountain Is You", author: "Brianna Wiest" };
+export const reading: Book = { title: "The Mountain Is You", author: "Brianna Wiest", isbn: "9781949759228" };
 
 export const shelves: { name: string; note: string; tone: "emerald" | "ink" | "spark" | "paper"; books: Book[] }[] = [
   {
     name: "Power & Strategy", note: "how influence really works", tone: "ink",
     books: [
-      { title: "The Art of War", author: "Sun Tzu" },
-      { title: "The 48 Laws of Power", author: "Robert Greene" },
+      { title: "The Art of War", isbn: "9781590302255", author: "Sun Tzu" },
+      { title: "The 48 Laws of Power", isbn: "9780140280197", author: "Robert Greene" },
       { title: "The Concise Laws of Human Nature", author: "Robert Greene" },
-      { title: "Surrounded by Idiots", author: "Thomas Erikson" },
+      { title: "Surrounded by Idiots", isbn: "9781250179944", author: "Thomas Erikson" },
     ],
   },
   {
     name: "Mind & Habit", note: "the operating system underneath", tone: "emerald",
     books: [
-      { title: "Mindset", author: "Carol Dweck" },
-      { title: "Don’t Believe Everything You Think", author: "Joseph Nguyen" },
-      { title: "Can’t Hurt Me", author: "David Goggins" },
-      { title: "The Courage to Be Disliked", author: "Ichiro Kishimi & Fumitake Koga" },
-      { title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson" },
-      { title: "How to Win Friends and Influence People", author: "Dale Carnegie" },
-      { title: "Same as Ever", author: "Morgan Housel" },
-      { title: "Think Straight", author: "Darius Foroux" },
-      { title: "Good Vibes, Good Life", author: "Vex King" },
+      { title: "Mindset", isbn: "9780345472328", author: "Carol Dweck" },
+      { title: "Don’t Believe Everything You Think", coverId: 15260462, author: "Joseph Nguyen" },
+      { title: "Can’t Hurt Me", isbn: "9781544512280", author: "David Goggins" },
+      { title: "The Courage to Be Disliked", isbn: "9781501197277", author: "Ichiro Kishimi & Fumitake Koga" },
+      { title: "The Subtle Art of Not Giving a F*ck", isbn: "9780062457714", author: "Mark Manson" },
+      { title: "How to Win Friends and Influence People", isbn: "9780671027032", author: "Dale Carnegie" },
+      { title: "Same as Ever", isbn: "9780593332702", author: "Morgan Housel" },
+      { title: "Think Straight", coverId: 10359785, author: "Darius Foroux" },
+      { title: "Good Vibes, Good Life", coverId: 10210924, author: "Vex King" },
       { title: "The Art of Living Alone" },
-      { title: "Steal Like an Artist", author: "Austin Kleon" },
+      { title: "Steal Like an Artist", isbn: "9780761169253", author: "Austin Kleon" },
     ],
   },
   {
     name: "Meaning", note: "what it’s all for", tone: "spark",
     books: [
-      { title: "The Death of Ivan Ilyich", author: "Leo Tolstoy" },
+      { title: "The Death of Ivan Ilyich", coverId: 11145986, author: "Leo Tolstoy" },
       { title: "Al-Aqidah al-Tahawiyyah", author: "Imam al-Tahawi" },
-      { title: "Reclaim Your Heart", author: "Yasmin Mogahed" },
+      { title: "Reclaim Your Heart", coverId: 13025974, author: "Yasmin Mogahed" },
     ],
   },
 ];
 
 export const wantToRead: (Book & { note?: string })[] = [
-  { title: "The Sealed Nectar", author: "Safiur Rahman Mubarakpuri", note: "again" },
-  { title: "Purification of the Heart", author: "Hamza Yusuf" },
+  { title: "The Sealed Nectar", coverId: 7319046, author: "Safiur Rahman Mubarakpuri", note: "again" },
+  { title: "Purification of the Heart", coverId: 9798380, author: "Hamza Yusuf" },
   { title: "A Brief History of Intelligence", author: "Max Bennett" },
-  { title: "Man’s Search for Meaning", author: "Viktor Frankl" },
-  { title: "When Breath Becomes Air", author: "Paul Kalanithi" },
-  { title: "The Examined Life", author: "Stephen Grosz" },
+  { title: "Man’s Search for Meaning", isbn: "9780807014271", author: "Viktor Frankl" },
+  { title: "When Breath Becomes Air", isbn: "9780812988406", author: "Paul Kalanithi" },
+  { title: "The Examined Life", coverId: 8784840, author: "Stephen Grosz" },
 ];
 export const moreWaiting = 2; // Gödel, Escher, Bach · Braiding Sweetgrass
 

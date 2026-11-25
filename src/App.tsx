@@ -4,7 +4,8 @@ import { Rail } from "./site/Rail";
 import { Hero } from "./site/Hero";
 import { Work } from "./site/Work";
 import { About, Now, FieldWork, Contact } from "./site/Chapters";
-import { Library, Watch, Listening } from "./site/Culture";
+import { Watch, Listening } from "./site/Culture";
+import { Library } from "./site/LibraryWall";
 import { chapters } from "./site/nav";
 import { useActiveSection, useReducedMotion, useRevealAll, useTheme } from "./site/hooks";
 

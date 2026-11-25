@@ -1,82 +1,8 @@
 import { useRef, useState } from "react";
-import { following, listenArabic, listenChannels, listenEnglish, listenFaith, moreWaiting, reading, shelves, wantToRead, watchGroups } from "../data";
+import { following, listenArabic, listenChannels, listenEnglish, listenFaith, watchGroups } from "../data";
 import { SectionHead } from "./bits";
 
 const wrap = "relative scroll-mt-16 px-4 py-24 sm:px-8 md:py-32";
-
-const spineTone: Record<string, string[]> = {
-  ink: ["bg-ink text-bg", "bg-panel text-ink border border-line", "bg-ink/85 text-bg"],
-  emerald: ["bg-emerald text-bg", "bg-paper text-ink border border-line", "bg-emerald/70 text-bg", "bg-ink text-bg"],
-  spark: ["bg-spark text-bg", "bg-paper text-ink border border-line", "bg-emerald text-bg"],
-};
-const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-
-export function Library() {
-  return (
-    <section id="library" className={`${wrap} md:pt-[34vh]`}>
-      <div className="mx-auto max-w-[1400px]">
-        <SectionHead file="005" id="library" title="The" italic="library.">
-          Non-fiction only — real, technical, Islamic, psychology. No novels, no romance. Every spine here is something I’ve finished.
-        </SectionHead>
-
-        {/* nightstand */}
-        <div className="reveal mb-16 grid items-stretch gap-5 md:grid-cols-[1.1fr_1fr]">
-          <div className="relative overflow-hidden rounded-sm border border-line bg-paper p-7">
-            <span aria-hidden className="absolute right-10 top-0 h-20 w-5 bg-spark [clip-path:polygon(0_0,100%_0,100%_100%,50%_78%,0_100%)]" />
-            <p className="label text-muted"><span className="text-spark">✶</span> On the nightstand · reading now</p>
-            <p className="mt-6 font-serif text-[clamp(2.4rem,5vw,4rem)] leading-[0.95]">{reading.title}</p>
-            <p className="label mt-3 text-muted">{reading.author}</p>
-          </div>
-          <div className="rounded-sm border border-line p-7">
-            <p className="label text-muted">Up next</p>
-            <ol className="mt-4 space-y-2.5">
-              {wantToRead.map((b, i) => (
-                <li key={b.title} className="flex items-baseline gap-3">
-                  <span className="label text-emerald-ink">0{i + 1}</span>
-                  <span className="font-serif text-xl leading-tight">{b.title}{b.note && <em className="text-muted"> ({b.note})</em>}</span>
-                  <span className="label ml-auto hidden shrink-0 text-muted sm:inline">{b.author}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="label mt-4 text-muted">+ {moreWaiting} more waiting</p>
-          </div>
-        </div>
-
-        {/* shelves */}
-        <div className="space-y-14">
-          {shelves.map((sh) => (
-            <div key={sh.name} className="reveal grid gap-6 lg:grid-cols-[220px_1fr]">
-              <div>
-                <h3 className="font-serif text-3xl italic">{sh.name}</h3>
-                <p className="label mt-2 text-muted">{sh.note}</p>
-                <p className="label mt-1 text-muted">{sh.books.length} books</p>
-              </div>
-              <div className="flex items-end gap-1.5 overflow-x-auto border-b-[6px] border-ink pl-1 pt-20 sm:gap-2">
-                {sh.books.map((b, i) => {
-                  const h = hash(b.title), tones = spineTone[sh.tone];
-                  const long = b.title.length > 22, height = 210 + (h % 70), width = long ? 74 : 46 + Math.round(b.title.length * 0.7);
-                  return (
-                    <button key={b.title} aria-label={`${b.title}${b.author ? `, by ${b.author}` : ""}`}
-                      className={`group relative flex shrink-0 flex-col items-center justify-between rounded-t-[3px] px-1.5 py-3 transition-transform duration-500 hover:-translate-y-5 focus-visible:-translate-y-5 ${tones[i % tones.length]}`}
-                      style={{ height, width, transform: h % 9 === 0 ? "rotate(-2.5deg)" : undefined }}>
-                      <span className="h-px w-[70%] bg-current opacity-30" />
-                      <span className="spine max-h-[78%] overflow-hidden font-serif text-[15px] leading-[1.05]">{b.title.replace(/’/g, "'")}</span>
-                      <span className="spine label max-h-[22%] overflow-hidden !text-[8px] opacity-70">{b.author?.split(" ").slice(-1)[0] ?? ""}</span>
-                      <span className="pointer-events-none absolute -top-14 left-0 z-10 w-max max-w-[240px] rounded-sm bg-ink px-3 py-2 text-left text-bg opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                        <span className="block font-serif text-base leading-tight">{b.title}</span>
-                        {b.author && <span className="label block !text-[9px] opacity-70">{b.author}</span>}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function Watch() {
   const [group, setGroup] = useState<string>("All");
