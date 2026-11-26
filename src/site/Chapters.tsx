@@ -150,13 +150,17 @@ export function Contact() {
           <a href={`mailto:${person.email}`} className="group mt-10 inline-flex max-w-full items-center gap-4 border-b-2 border-emerald pb-2 font-serif text-[clamp(1.4rem,4vw,3rem)] italic transition-colors hover:text-emerald-ink">
             <span className="truncate">{person.email}</span><span className="not-italic transition-transform group-hover:translate-x-2">→</span>
           </a>
-          <div className="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-3">
+          <div className="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {person.links.map((l) => (
               <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="group flex items-baseline justify-between bg-paper p-5 transition-colors hover:bg-panel">
                 <span><span className="label block text-muted">{l.label}</span><span className="mt-2 block font-serif text-2xl group-hover:italic">{l.handle}</span></span>
                 <span className="text-muted transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
               </a>
             ))}
+            <a href="/Mahek_Fatima_Resume.pdf" target="_blank" rel="noopener" className="group flex items-baseline justify-between bg-emerald p-5 text-bg transition-opacity hover:opacity-90">
+              <span><span className="label block opacity-80">Résumé</span><span className="mt-2 block font-serif text-2xl group-hover:italic">PDF · 1 page</span></span>
+              <span className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
+            </a>
           </div>
           <p className="mt-12 text-right font-serif text-4xl italic text-emerald-ink">— Madame</p>
         </div>

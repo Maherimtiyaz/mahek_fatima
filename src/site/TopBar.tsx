@@ -32,6 +32,10 @@ export function TopBar({ theme, toggle, active }: { theme: Theme; toggle: () => 
             {current ? <>Reading <span className="text-ink">{current.n} · {current.label}</span></> : "File 001 · the map"}
           </p>
           <div className="flex items-center gap-2">
+            <a href="/Mahek_Fatima_Resume.pdf" target="_blank" rel="noopener" aria-label="Open résumé (PDF)"
+              className="label flex h-9 items-center gap-1.5 rounded-full border border-emerald px-3 text-emerald-ink transition-colors hover:bg-emerald hover:text-bg">
+              Résumé <span aria-hidden>↗</span>
+            </a>
             <button onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
               className="label flex h-9 items-center gap-2 rounded-full border border-line px-3 transition-colors hover:border-emerald">
               <span className="relative h-3.5 w-3.5 overflow-hidden rounded-full border border-current">
