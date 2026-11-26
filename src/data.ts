@@ -360,6 +360,34 @@ export const watchGroups: { name: string; line: string; titles: string[] }[] = [
   { name: "Mystery", line: "puzzles that bite back", titles: ["Shutter Island", "Prisoners", "Zodiac", "Inception"] },
   { name: "Popcorn", line: "no notes, just fun", titles: ["Mission: Impossible", "Jumanji", "San Andreas", "The Meg", "The Great Flood", "Troll", "Kingdom", "Heist", "Unforgettable", "The Journey", "The Last House", "Thrash"] },
 ];
+
+// Posters for the watchlist, stored in public/posters (sourced from each title's Wikipedia page).
+// Titles without an entry get a designed poster in the site palette.
+export const posters: Record<string, { img: string; meta: string }> = {
+  "Inside Job": { img: "/posters/inside-job.jpg", meta: "2010 documentary film by Charles Ferguson" },
+  "Enron: The Smartest Guys in the Room": { img: "/posters/enron-the-smartest-guys-in-the-room.jpg", meta: "2005 documentary film by Alex Gibney" },
+  "The Big Short": { img: "/posters/the-big-short.jpg", meta: "2015 film by Adam McKay" },
+  "The Social Dilemma": { img: "/posters/the-social-dilemma.jpg", meta: "2020 American docudrama film by Jeff Orlowski" },
+  "Oppenheimer": { img: "/posters/oppenheimer.jpg", meta: "2023 film by Christopher Nolan" },
+  "Ford v Ferrari": { img: "/posters/ford-v-ferrari.jpg", meta: "2019 film by James Mangold" },
+  "F1": { img: "/posters/f1.jpg", meta: "2025 film by Joseph Kosinski" },
+  "Prisoners": { img: "/posters/prisoners.jpg", meta: "2013 film by Denis Villeneuve" },
+  "Inception": { img: "/posters/inception.jpg", meta: "2010 film by Christopher Nolan" },
+  "The Imitation Game": { img: "/posters/the-imitation-game.jpg", meta: "2014 film by Morten Tyldum" },
+  "Senna": { img: "/posters/senna.jpg", meta: "2010 film by Asif Kapadia" },
+  "The Last Dance": { img: "/posters/the-last-dance.jpg", meta: "2020 sports documentary miniseries" },
+  "14 Peaks": { img: "/posters/14-peaks.jpg", meta: "2021 mountaineering documentary film" },
+  "The Farthest": { img: "/posters/the-farthest.jpg", meta: "2017 Irish film" },
+  "Icarus": { img: "/posters/icarus.jpg", meta: "2017 documentary film by Bryan Fogel" },
+  "Full Speed": { img: "/posters/full-speed.jpg", meta: "American documentary television series" },
+  "Shutter Island": { img: "/posters/shutter-island.jpg", meta: "2010 American film by Martin Scorsese" },
+  "Zodiac": { img: "/posters/zodiac.jpg", meta: "2007 film by David Fincher" },
+  "Mission: Impossible": { img: "/posters/mission-impossible.jpg", meta: "1996 film by Brian De Palma" },
+  "San Andreas": { img: "/posters/san-andreas.jpg", meta: "2015 film by Brad Peyton" },
+  "The Meg": { img: "/posters/the-meg.jpg", meta: "2018 film by Jon Turteltaub" },
+  "AlphaGo": { img: "/posters/alphago.jpg", meta: "2017 American documentary by Greg Kohs" },
+};
+
 export const following = [
   { name: "Formula 1", line: "race weekends, strategy calls" },
   { name: "Tennis", line: "one-on-one, all nerve" },

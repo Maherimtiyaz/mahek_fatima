@@ -36,43 +36,9 @@ function Cover({ book, ribbon }: { book: Item; ribbon: boolean }) {
   );
 }
 
-/** Madame peeks in from the side, holding the selected book. */
-function Peek({ book, visible }: { book: Item; visible: boolean }) {
-  const t = tone(book.title);
-  const short = book.title.length > 16 ? book.title.slice(0, 15) + "…" : book.title;
-  return (
-    <div aria-hidden className="pointer-events-none absolute bottom-0 left-0 z-[140] w-[150px] transition-transform duration-700 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] sm:w-[190px]"
-      style={{ transform: visible ? "translateX(-18%) rotate(4deg)" : "translateX(-110%) rotate(-6deg)" }}>
-      <svg viewBox="0 0 200 230" className="w-full">
-        <path d="M30 230 C34 182 64 168 100 168 C136 168 166 182 170 230Z" fill="#e8dccb" />
-        <path d="M46 104 C42 50 70 24 100 24 C130 24 158 50 154 104 C156 134 162 160 176 186 L24 186 C38 160 44 134 46 104Z" fill="#1e1a19" />
-        <path d="M60 100 C60 66 78 52 100 52 C122 52 140 66 140 100 C140 136 124 156 100 156 C76 156 60 136 60 100Z" fill="#c58c67" />
-        <path d="M68 88 Q78 82 92 86" stroke="#2a1812" strokeWidth="3.5" fill="none" strokeLinecap="round" />
-        <path d="M108 86 Q122 82 132 88" stroke="#2a1812" strokeWidth="3.5" fill="none" strokeLinecap="round" />
-        <circle cx="84" cy="101" r="4.5" fill="#2b170f" /><circle cx="120" cy="101" r="4.5" fill="#2b170f" />
-        <circle cx="85.5" cy="99.5" r="1.3" fill="#fff" /><circle cx="121.5" cy="99.5" r="1.3" fill="#fff" />
-        <rect x="68" y="90" width="32" height="24" rx="8" fill="#fff" fillOpacity=".06" stroke="#4a2b1b" strokeWidth="3.5" />
-        <rect x="104" y="90" width="32" height="24" rx="8" fill="#fff" fillOpacity=".06" stroke="#4a2b1b" strokeWidth="3.5" />
-        <path d="M100 100 Q102 97 104 100" stroke="#4a2b1b" strokeWidth="3" fill="none" />
-        <path d="M90 130 Q100 138 110 130" stroke="#7a3b30" strokeWidth="3" fill="#9a4a3e" strokeLinecap="round" />
-        <path d="M42 112 C36 52 66 16 100 16 C134 16 164 52 158 112" fill="none" stroke="#161414" strokeWidth="10" strokeLinecap="round" />
-        <rect x="30" y="92" width="26" height="46" rx="12" fill="#1b1918" /><rect x="144" y="92" width="26" height="46" rx="12" fill="#1b1918" />
-        {/* the selected book, held up */}
-        <g transform="rotate(-8 132 196)">
-          <rect x="96" y="160" width="74" height="70" rx="3" style={{ fill: t.bg }} stroke="rgba(0,0,0,.25)" />
-          <rect x="96" y="160" width="6" height="70" fill="rgba(0,0,0,.2)" />
-          <text x="108" y="182" fontFamily="Instrument Serif, serif" fontSize="10" style={{ fill: t.fg }}>{short}</text>
-        </g>
-        <circle cx="104" cy="214" r="9" fill="#c58c67" /><circle cx="168" cy="200" r="9" fill="#c58c67" />
-      </svg>
-    </div>
-  );
-}
-
 export function Library() {
   const [tab, setTab] = useState<(typeof TABS)[number]>("All");
   const [active, setActive] = useState(0);
-  const [inView, setInView] = useState(false);
   const [wide, setWide] = useState(() => window.innerWidth >= 760);
   const stage = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);
@@ -91,12 +57,6 @@ export function Library() {
     const on = () => setWide(window.innerWidth >= 760);
     window.addEventListener("resize", on);
     return () => window.removeEventListener("resize", on);
-  }, []);
-  useEffect(() => {
-    const el = stage.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
-    io.observe(el);
-    return () => io.disconnect();
   }, []);
 
   const go = (i: number) => setActive(Math.max(0, Math.min(items.length - 1, i)));
@@ -149,7 +109,6 @@ export function Library() {
             <button aria-label="Next book" onClick={() => go(active + 1)} disabled={active === items.length - 1}
               className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full border border-line bg-bg transition-opacity disabled:opacity-30">→</button>
           </div>
-          {book && <Peek key={book.title} book={book} visible={inView} />}
         </div>
 
         {/* selected book */}

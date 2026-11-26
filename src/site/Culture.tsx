@@ -1,11 +1,13 @@
 import { useRef, useState } from "react";
-import { following, listenArabic, listenChannels, listenEnglish, listenFaith, watchGroups } from "../data";
+import { following, listenArabic, listenChannels, listenEnglish, listenFaith, posters, watchGroups } from "../data";
 import { SectionHead } from "./bits";
 
 const wrap = "relative scroll-mt-16 px-4 py-24 sm:px-8 md:py-32";
 
 export function Watch() {
   const [group, setGroup] = useState<string>("All");
+  const [active, setActive] = useState(0);
+  const [failed, setFailed] = useState<Set<string>>(() => new Set());
   const strip = useRef<HTMLDivElement>(null);
   const frames = watchGroups.flatMap((g) => g.titles.map((t) => ({ t, g: g.name }))).filter((f) => group === "All" || f.g === group);
   const nudge = (d: number) => strip.current?.scrollBy({ left: d * strip.current.clientWidth * 0.8, behavior: "smooth" });
@@ -19,31 +21,46 @@ export function Watch() {
 
         <div className="reveal mb-5 flex flex-wrap items-center gap-2">
           {["All", ...watchGroups.map((g) => g.name)].map((g) => (
-            <button key={g} onClick={() => setGroup(g)} aria-pressed={group === g}
+            <button key={g} onClick={() => { setGroup(g); setActive(0); }} aria-pressed={group === g}
               className={`label rounded-full border px-3.5 py-2 transition-colors ${group === g ? "border-emerald bg-emerald text-bg" : "border-line hover:border-emerald"}`}>
               {g}{g !== "All" && <span className="ml-1.5 opacity-60">{watchGroups.find((x) => x.name === g)?.titles.length}</span>}
             </button>
           ))}
           <span className="ml-auto hidden gap-2 sm:flex">
-            <button onClick={() => nudge(-1)} aria-label="Scroll film strip left" className="label h-9 w-9 rounded-full border border-line hover:border-emerald">←</button>
-            <button onClick={() => nudge(1)} aria-label="Scroll film strip right" className="label h-9 w-9 rounded-full border border-line hover:border-emerald">→</button>
+            <button onClick={() => nudge(-1)} aria-label="Scroll posters left" className="label h-9 w-9 rounded-full border border-line hover:border-emerald">←</button>
+            <button onClick={() => nudge(1)} aria-label="Scroll posters right" className="label h-9 w-9 rounded-full border border-line hover:border-emerald">→</button>
           </span>
         </div>
 
-        <div className="reveal overflow-hidden rounded-sm bg-[#0c0f0d] text-[#efe6d6] shadow-[0_30px_60px_-30px_rgba(0,0,0,.6)]">
-          <div className="sprockets" />
-          <div ref={strip} className="flex snap-x gap-2 overflow-x-auto px-2 py-1 [scrollbar-width:none]" key={group}>
-            {frames.map((f, i) => (
-              <div key={f.t + i} className="group relative flex h-44 w-56 shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[3px] border border-white/10 bg-gradient-to-br from-white/[0.06] to-transparent p-4 transition-colors hover:border-[#2bb673]"
-                style={{ animation: `rise .5s ${Math.min(i, 12) * 0.03}s both` }}>
-                <span className="flex justify-between font-mono text-[10px] tracking-[.16em] text-white/50"><span>{String(i + 1).padStart(2, "0")}A</span><span>{f.g}</span></span>
-                <span className="font-serif text-[1.65rem] leading-[1.02] transition-colors group-hover:text-[#7fe0b0]">{f.t}</span>
-                <span aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(43,182,115,.25),transparent_60%)] opacity-0 transition-opacity group-hover:opacity-100" />
-              </div>
-            ))}
-          </div>
-          <div className="sprockets" />
-        </div>
+        {/* poster strips: click a strip to open its poster */}
+        <div className="reveal"><div ref={strip} key={group} className="flex h-[380px] items-center gap-2 overflow-x-auto py-4 [scrollbar-width:none] sm:h-[440px]">
+          {frames.map((f, i) => {
+            const on = i === active, p = failed.has(f.t) ? undefined : posters[f.t];
+            return (
+              <button key={f.t + i} onClick={() => setActive(i)} aria-expanded={on} aria-label={`${f.t}${p ? ` — ${p.meta}` : ""}`}
+                className={`group relative h-[320px] shrink-0 overflow-hidden rounded-[14px] bg-panel shadow-[0_24px_44px_-22px_rgba(0,0,0,.8)] transition-all duration-700 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] sm:h-[380px] ${on ? "w-[220px] sm:w-[260px]" : "w-[58px] hover:w-[84px] sm:w-[76px] sm:hover:w-[104px]"}`}
+                style={{ transform: `translateY(${on ? 0 : i % 2 ? 16 : -16}px)`, animation: `rise .6s ${Math.min(i, 12) * 0.04}s both` }}>
+                {p ? (
+                  <img src={p.img} alt="" loading="lazy" onError={() => setFailed((x) => new Set(x).add(f.t))} className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ${on ? "scale-100" : "scale-110 group-hover:scale-105"}`} />
+                ) : (
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-emerald to-[#0b1a14]" />
+                )}
+                <span aria-hidden className={`absolute inset-0 transition-opacity duration-500 ${on ? "bg-gradient-to-t from-black/85 via-black/10 to-transparent" : "bg-black/45 group-hover:bg-black/25"}`} />
+                {on ? (
+                  <span className="absolute inset-x-0 bottom-0 p-4 text-left text-[#f5ece0]">
+                    <span className="block font-serif text-[1.6rem] leading-[1.02]">{f.t}</span>
+                    <span className="label mt-2 block !text-[9px] text-[#f5ece0]/75">{p ? p.meta : f.g}</span>
+                  </span>
+                ) : (
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="max-h-[85%] overflow-hidden font-serif text-lg text-[#f5ece0] [writing-mode:vertical-rl] rotate-180">{f.t}</span>
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div></div>
+        <p className="label mt-1 !text-[9px] text-muted">Posters via Wikipedia, used for identification.</p>
         {group !== "All" && <p className="label mt-3 text-muted">{watchGroups.find((g) => g.name === group)?.line}</p>}
 
         <div className="mt-14">
